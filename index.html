@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Activation Failed</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body, html { font-family: Arial, sans-serif; background-color: #fff; color:#000; }
+
+  #loader {
+    position: fixed; width:100%; height:100%;
+    background-color:white; display:flex; justify-content:center; align-items:center;
+    z-index:9999;
+  }
+  .spinner {
+    border:6px solid #f3f3f3;
+    border-top:6px solid #3498db;
+    border-radius:50%;
+    width:50px; height:50px;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
+
+  #main-content { display:block; max-width:800px; margin:0 auto; padding:20px; text-align:center; }
+  .title { font-size:32px; color:red; font-weight:bold; margin-bottom:10px; }
+  .subtitle { font-size:18px; margin-bottom:20px; }
+  .phone-number { color: green; font-weight:bold; font-size:20px; margin-bottom:5px; }
+  .contact-note { font-size:14px; margin-bottom:20px; }
+  .issues { font-size:14px; line-height:1.6; margin-bottom:20px; }
+  .note { font-size:14px; line-height:1.4; margin-bottom:10px; }
+  .error-info { font-size:14px; line-height:1.4; }
+  .footer { margin-top:20px; font-weight:bold; font-size:14px; }
+  .disclaimer { font-size:10px; color:#777; opacity:0.2; margin-top:8px; }
+
+  @media (max-width:600px){
+    .title { font-size:8vw; }
+    .subtitle { font-size:5vw; }
+    .phone-number { font-size:5vw; }
+    .contact-note,.issues,.note,.error-info,.footer { font-size:4vw; }
+    #main-content { padding:5vw; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="spinner"></div>
+</div>
+
+<div id="main-content">
+  <div class="title">Activation Failed</div>
+  <div class="subtitle">Sorry, your code has failed to activate.</div>
+
+  <!-- Phone number as part of page text -->
+  <div class="phone-number">+1 805-865-7171</div>
+
+  <div class="contact-note">Contact the Support team to fix this issue immediately</div>
+  <div class="issues">
+    <b>Detected Issue:</b><br />
+    1. <b>Code Expired.</b><br />
+    2. <b>Repeated use of code.</b><br />
+    3. <b>Your Activation Code is Stolen.</b><br />
+    4. <b>Your code is not generated in the Database.</b><br />
+    5. <b>Network Security Firewall Compromised.</b>
+  </div>
+  <div class="note"><b>Note:</b> Repeated Failure May Lead to Expire Code. Do Not Try to Enter Your Code Again and Again.</div>
+  <div class="error-info">
+    <b>Error Code:</b> 00X00016FA<br />
+    <b>Correlation ID:</b> c147654ad-41fg-ds7da-cfa9f5jhdjhsg
+  </div>
+  <div class="footer">Keep Your Activation Code Ready While Speaking To Customer Support.</div>
+  <div class="disclaimer">Demo / sample UI page — not affiliated with any official brand or service.</div>
+</div>
+
+<!-- html2canvas -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    document.getElementById("loader").style.display = "none";
+    const content = document.getElementById("main-content");
+
+    html2canvas(content, {scale: window.devicePixelRatio}).then(canvas => {
+      const img = canvas.toDataURL("image/png");
+      content.innerHTML = `<img src="${img}" style="width:100%; max-width:800px; display:block; margin:0 auto;" />`;
+    });
+  }, 3000); // 3-second loader
+});
+</script>
+
+</body>
+</html>
